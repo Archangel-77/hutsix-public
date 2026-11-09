@@ -1,192 +1,192 @@
 {
-  "version": "3.9.0",
+  "version": "4.0.0",
   "minimum_supported": null,
   "channel": "stable",
   "mandatory": false,
-  "published_at": "2026-10-29T21:35:12.330200+00:00",
+  "published_at": "2026-11-09T16:24:45.586060+00:00",
   "notes_url": null,
-  "notes": "**Hutsix v3.9.0**(released)\n\n### Profile Manager\n- **Fixed: a profile could not be created from an executable chosen with Browse\u2026.** The choice vanished the next time the running-app list refreshed (about once a second), so Create reported \"Choose the app first\" even though you had just picked one. The browsed app now stays in the list and is used for the profile.\n- **Fixed: clicking a binding no longer traps the form in editing.** Selecting a binding only arms Delete; to edit one, double-click it. The form returns to \"Add Binding\" after you save an edit, so you can keep adding bindings instead of being stuck on the last one.\n- **Fixed: the binding list now refreshes when you switch to a different profile.** It kept showing the previous profile's bindings until something else happened to reload it.\n\n### Triggers\n- **Fixed: calibrating a text trigger from a captured area now keeps the area you drew.** It used to shrink the saved area to where the template was found, so the trigger watched a tiny box instead of the region you selected. The template still pins *which* text to watch; it just no longer overrides your chosen area.\n- **Fixed: the \"Choose Image\" button now enables reliably when you switch to calibrating from an image file.**\n- **A text trigger can now track a moving element.** Tick **\"The element can move \u2014 track it\"** during calibration and Hutsix re-finds the element as it runs (on a throttled cadence) instead of watching one fixed spot \u2014 useful when the thing you're reading drifts around a region of the screen.",
+  "notes": "**Hutsix v4.0.0**\n\n- **New: an AI Assistant now answers your questions about Hutsix.** The Help button opens a small, on-device assistant (CPU-only; a one-time model download, then it works offline) that reads the built-in help and Tips & Tricks and shows you the most relevant guidance \u2014 and it proactively suggests help based on what you're currently doing.\n- **Fixed: closing the License, Profile Manager, or a trigger calibration window while its background check was still running could crash the whole app.** The background check now runs to completion (or is cancelled cleanly) instead of being torn down mid-flight, so closing one of these windows no longer kills Hutsix.\n- **Fixed: the log file could balloon to hundreds of megabytes in a single session.** The per-tick pixel-probe and watchdog-stability diagnostics no longer write at the normal Debug level (they moved to a quieter Trace level), and the live log now rolls over at a fixed size instead of growing without bound, so a long run can't fill the disk.",
   "files": [
     {
       "name": "Hutsix-x64.msi",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/Hutsix-x64.msi",
-      "sha256": "3597dbe638fe3c5c94155fe66788ba4b386d5b2336c89e2fa63dae2b7a6bfec8",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/Hutsix-x64.msi",
+      "sha256": "c5a8947ea356cf0c84ccec5632cd0b6cf2b19fdac747a1f54efa3cc83e0812fe",
       "size": 1446887
     },
     {
       "name": "cab1.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab1.cab",
-      "sha256": "9e90367b0a4bb5b2dbf7b8cbc16e974eed7d78011bd6cdd3d79c2c3b251dccac",
-      "size": 43198755
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab1.cab",
+      "sha256": "3d04cb26ffdd753e181d2be451835f22fd6155a2a27404aaa9584db200730dbb",
+      "size": 43199867
     },
     {
       "name": "cab10.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab10.cab",
-      "sha256": "a42ccf9f3b371d50d680e6583bda03c0d0e9995834bc714d5d1ae49c4e35c104",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab10.cab",
+      "sha256": "fc976dca95f60132f2536819823b85d9511d7cd28bc0d6b78c1370b199fc7d6d",
       "size": 63582394
     },
     {
       "name": "cab11.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab11.cab",
-      "sha256": "fc72ee114a5292a692bdeb516f88a6a1158629fc9c38cdd46972f86e5722071d",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab11.cab",
+      "sha256": "499dfecb7563cf84f6eb0d3179829c1546c81f98df6dd3c8221e26ad1ade3d87",
       "size": 155802706
     },
     {
       "name": "cab12.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab12.cab",
-      "sha256": "d6077c52550c97a0c03ae12c5233a536ef2260bc7a38c31fcc222667b990f8cd",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab12.cab",
+      "sha256": "e22a96bcc8ca7102fb30ad3dbbdf5d84661b5f203d576238c0f875eac5d905ce",
       "size": 100685570
     },
     {
       "name": "cab13.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab13.cab",
-      "sha256": "14bb1a5b54a3eefa265004a6b284ad649470a90c896fa77bfe13aaaa96e59347",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab13.cab",
+      "sha256": "03e3f2ade36836a997f5bda10b72847c6619945e05cb20f5bb6325c901b57492",
       "size": 284876297
     },
     {
       "name": "cab14.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab14.cab",
-      "sha256": "a86f8d98ac77029e63755e1558d9d2434ab0592d37f7ddae5219014a0b4bffc4",
-      "size": 83610047
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab14.cab",
+      "sha256": "8db70f0ff2b7186b0449a8353b17fad3a9243848087868e17aef43d66a61e1ac",
+      "size": 83630375
     },
     {
       "name": "cab15.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab15.cab",
-      "sha256": "f62c6adf03d63f20f4fead011bbb0014136ca9c291920adebad669577388953c",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab15.cab",
+      "sha256": "384a6dafbdeba376509824f9728dddd1bd38c1301539e6d3aeeb1b2efae2439a",
       "size": 139432507
     },
     {
       "name": "cab16.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab16.cab",
-      "sha256": "cec9bf814304967054a150ab8673f1495046a7b8e51253aff92f0f7c393c1515",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab16.cab",
+      "sha256": "4948a065e4c5c803676f02052ecaf046fb0042db42ae93adfde6c951b7da1c08",
       "size": 77749422
     },
     {
       "name": "cab17.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab17.cab",
-      "sha256": "79e136d206e2d9f02930ab6b1d5b9eaa5ed76a99df0275b1e5f54d200644a633",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab17.cab",
+      "sha256": "55d55ba55c18315529c78330bff798bcc19eca724e9502d027524520b2f07512",
       "size": 77760498
     },
     {
       "name": "cab18.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab18.cab",
-      "sha256": "61e6a93a0a86f6e78a2d14c887dde4f3571f861c44f888d8534104b404a79e98",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab18.cab",
+      "sha256": "15227f7890ac0ea32ba89c161c0daacf6f86166b28b9264445b0dc355ddf98e5",
       "size": 230503438
     },
     {
       "name": "cab19.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab19.cab",
-      "sha256": "cff0d9aab85ab84c4f799abfe6a66e416cdddd48e7067b90341e82bef911a47c",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab19.cab",
+      "sha256": "1488269b7a3084bcb051ebec2ecdbe3a939baa46a3fa72cc6db18345de34e894",
       "size": 17778319
     },
     {
       "name": "cab2.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab2.cab",
-      "sha256": "8a24355dd2d7a89a1164e2bfdffddc0e5b3bf931116f1a7cbcdbc5957c986a32",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab2.cab",
+      "sha256": "6dde023315ab3ace09a82c6bd43ffd046036dc54e5fe4a7c9ec4a12b78bd9390",
       "size": 87633431
     },
     {
       "name": "cab20.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab20.cab",
-      "sha256": "c47d1e7db0a3f7c0ac4c540e6494704de3a2bb78e0944f2fe5112dd3f9b60562",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab20.cab",
+      "sha256": "4ac4e539006480f4a8046cfec6c84f2b32722e276963b786ec0b095c82033caa",
       "size": 50929107
     },
     {
       "name": "cab21.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab21.cab",
-      "sha256": "7325e577710d93bdf0963a5f894c192fc07fd7db4fd1005b861d37a1fed65829",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab21.cab",
+      "sha256": "a4f63a7fcfffa545ec910ef8c2e8697512b0963a8fd619bb561571a09f8c74a7",
       "size": 11385009
     },
     {
       "name": "cab22.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab22.cab",
-      "sha256": "7daf769b5cd13a2c2031b8a4ef26d4cd9cab4052ec9670bdb344ca31b949c21c",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab22.cab",
+      "sha256": "eb8198734f9857d27ce1ca4d4e1c20a6558fe2e2e37204431c62ecf12d3ae490",
       "size": 106023717
     },
     {
       "name": "cab23.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab23.cab",
-      "sha256": "b9bf844048748c26f910883be5ce815219faaaa3d3b41f5937f70f7e89652697",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab23.cab",
+      "sha256": "acfea11b8c142d31c608ed98a475c74fd51344916eec51a7d4a8377d407821cc",
       "size": 39157048
     },
     {
       "name": "cab24.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab24.cab",
-      "sha256": "d112f816b59f68fdf43f169a9ba41fe41585505d2b40986b6c6be1e2f3735ba3",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab24.cab",
+      "sha256": "c77022df27598a2be77d64e256a23719b12d342ba6f8c2493eb63241abd02014",
       "size": 21445062
     },
     {
       "name": "cab25.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab25.cab",
-      "sha256": "d906ca26ab3872a8fe4165a87258bb7f7255793a3cfc083016a8ab589d03a60a",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab25.cab",
+      "sha256": "1dff84b43451c3e9414ac8a7c19556a7c1e08f5f0624551c4c4f5057b3c489ab",
       "size": 63627185
     },
     {
       "name": "cab26.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab26.cab",
-      "sha256": "053a92feb262559e7d04b8dd136d2d5d6558c1bbffb757f67a2423ebe3298111",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab26.cab",
+      "sha256": "6aefe535e3af675845f9540c5480868751fa9611fc7843c3458e4b72d192b531",
       "size": 22509202
     },
     {
       "name": "cab27.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab27.cab",
-      "sha256": "aa5e3219cdc537b20a1094cfa0cacb23c490cac0b3a16968d9be73b613b1980b",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab27.cab",
+      "sha256": "381e774ec92a1d602c56997e3fdc76144904e535ca8d3607f49ae7c535984e86",
       "size": 76680570
     },
     {
       "name": "cab28.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab28.cab",
-      "sha256": "435ace18d78baa78caa6e8aa7e567977247075c0575c9e2c775a1cf76f37fbf4",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab28.cab",
+      "sha256": "517d6840d39c9a6b4bcfef4bc428d7b58c2b4cf4513824fdca3c3bda9661d394",
       "size": 518152669
     },
     {
       "name": "cab29.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab29.cab",
-      "sha256": "e29670adf1d3339f3388b33952a6f906f8ba8a464ba400a3fc5fe5a41bd79f64",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab29.cab",
+      "sha256": "709d65bc874aee812bdc84a5b1346f26cf23105dc12d0e108cfa4964b5a11dc0",
       "size": 9119627
     },
     {
       "name": "cab3.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab3.cab",
-      "sha256": "79c57dc769d2d8477930cd5c6720244ea64c8b1f24ff1bf9489b854d4991a9b8",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab3.cab",
+      "sha256": "4ffc551f719c0c277b51d49b08453846475ca33af0bbc027dae999ca54602320",
       "size": 479280938
     },
     {
       "name": "cab4.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab4.cab",
-      "sha256": "03061a619ea3c89677fa8f776074a59a839f9490abfbce27999c6bb4cd0d2280",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab4.cab",
+      "sha256": "14693b179a61ebf8aceb970196fb949dc35e8aa5afa6448381c8d281e7cf2717",
       "size": 239046
     },
     {
       "name": "cab5.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab5.cab",
-      "sha256": "baa501814841cc35d4e071f8a70fa82481c756e0296d5b0b27a991815c0d4b08",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab5.cab",
+      "sha256": "1ed6d59edd0050667ba44ed8b59af8488c968474966123bde730e3ba61e02935",
       "size": 195754679
     },
     {
       "name": "cab6.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab6.cab",
-      "sha256": "c7ef1ac929ab4de4c631e38de504d8229f2505e48a1dc7da7ed801c2236e8847",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab6.cab",
+      "sha256": "325c56d18b1f9f01d5e04ab5862edcf895c1c7c7904738e050c3d600786bcb42",
       "size": 1951706
     },
     {
       "name": "cab7.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab7.cab",
-      "sha256": "6625beb0da4c78ad96bdc8df76d922bbe774d6f1d6787b56d756c7cb4f5e930d",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab7.cab",
+      "sha256": "08bac03a642381c87d492e7a1ee23a2f87c191fef1d54b4c728548a32924d545",
       "size": 328694350
     },
     {
       "name": "cab8.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab8.cab",
-      "sha256": "599510786b24778cb53a9eecdcafdc78a5d4f9c278830bca5f8b82cde7462b7d",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab8.cab",
+      "sha256": "e562ba965a322a0218095a8bf8f1da8a7ebbfef118cab26179f8d36dafdbb176",
       "size": 116854087
     },
     {
       "name": "cab9.cab",
-      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/cab9.cab",
-      "sha256": "7b25dad1faf51360797cddaa49f264812bcf129f8648b8fcdde8b2bed6f550b1",
+      "url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/cab9.cab",
+      "sha256": "de225a0b3e48dcb3f190ce06761650b5deebf9e7dbb86f6b8c7f337e1dd5ef3e",
       "size": 192015631
     }
   ],
-  "payload_manifest_url": "https://github.com/Archangel-77/hutsix-public/releases/download/v3.9.0/payload-3.9.0.json"
+  "payload_manifest_url": "https://github.com/Archangel-77/hutsix-public/releases/download/v4.0.0/payload-4.0.0.json"
 }
