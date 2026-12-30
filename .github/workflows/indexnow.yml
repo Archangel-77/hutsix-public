@@ -10,12 +10,37 @@ jobs:
     name: Ping IndexNow
     runs-on: ubuntu-latest
     steps:
-      - name: Ping pages
-        env:
-          KEY: 5a8c3e7f9b1d4a2c6e8f0b3d5a7c9e1f
+      - name: Submit sitemap URLs to IndexNow
         run: |
-          BASE="https://archangel-77.github.io/hutsix-public"
-          curl -sS -o /dev/null -w "homepage:%{http_code}\n" \
-            "https://api.indexnow.org/indexnow?url=${BASE}/&key=${KEY}"
-          curl -sS -o /dev/null -w "sitemap:%{http_code}\n" \
-            "https://api.indexnow.org/indexnow?url=${BASE}/sitemap.xml&key=${KEY}"
+          python3 - <<'PY'
+          import json
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          SITE = "https://archangel-77.github.io/hutsix-public/"
+          KEY = "5a8c3e7f9b1d4a2c6e8f0b3d5a7c9e1f"
+          KEY_LOCATION = SITE + KEY + ".txt"
+
+          sitemap = urllib.request.urlopen(SITE + "sitemap.xml", timeout=30).read()
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = [u.text for u in ET.fromstring(sitemap).findall(".//sm:url/sm:loc", ns)]
+          urls = [u for u in urls if u and u.startswith(SITE)]
+          if not urls:
+              raise SystemExit("no URLs found in sitemap")
+          print(f"submitting {len(urls)} URLs")
+
+          payload = json.dumps({
+              "host": "archangel-77.github.io",
+              "key": KEY,
+              "keyLocation": KEY_LOCATION,
+              "urlList": urls,
+          }).encode("utf-8")
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=payload,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              print("indexnow:", response.status)
+          PY
